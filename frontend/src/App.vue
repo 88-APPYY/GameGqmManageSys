@@ -16,10 +16,11 @@
               v-for="game in games" 
               :key="game.id"
               :class="{ active: selectedGame?.id === game.id && !selectedCategory }"
+              :title="`${game.name}${game.platform ? ' - ' + game.platform : ''}`"
               @click="selectGame(game)"
             >
-              {{ game.name }}
-              <span class="game-platform">{{ game.platform }}</span>
+              <span class="game-name">{{ game.name }}</span>
+              <span v-if="game.platform" class="game-platform">{{ game.platform }}</span>
             </li>
           </ul>
         </div>
@@ -68,7 +69,7 @@
             @click="selectCode(code)"
           >
             <div class="code-header">
-              <span class="code-value">{{ code.code }}</span>
+              <span class="code-value" :title="code.code">{{ code.code }}</span>
               <span class="code-status" :class="code.status.toLowerCase()">{{ code.status }}</span>
             </div>
             <div class="code-info">
@@ -513,6 +514,9 @@ body {
   cursor: pointer;
   transition: all 0.2s ease;
   background-color: #f8f9fa;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
 }
 
 .sidebar-list li:hover {
@@ -524,10 +528,19 @@ body {
   color: white;
 }
 
+.game-name {
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .game-platform {
   font-size: 0.8rem;
   color: #666;
-  margin-left: 0.5rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .sidebar-list li.active .game-platform {
@@ -621,6 +634,11 @@ body {
   font-size: 1.1rem;
   font-weight: 600;
   color: #2c3e50;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 1;
+  margin-right: 0.5rem;
 }
 
 .code-status {
