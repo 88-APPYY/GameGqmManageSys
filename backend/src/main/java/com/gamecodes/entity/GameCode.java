@@ -26,4 +26,13 @@ public class GameCode {
     @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "game_id", nullable = false)
     private Game game;
+
+    @ManyToOne(fetch = FetchType.EAGER)
+    @JoinColumn(name = "category_id")
+    private Category category;
+
+    @Column(length = 2000)
+    private String note;
+
+    private String imagePath;
 }
